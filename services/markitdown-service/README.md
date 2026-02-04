@@ -5,7 +5,8 @@ FastAPI service that converts uploaded files to Markdown using `markitdown`.
 ## Endpoints
 
 - `GET /healthz` - health check
-- `POST /convert` - multipart form upload
+- `POST /convert` - multipart form upload (plain text)
+- `POST /convert-json` - multipart form upload (JSON with metadata)
 
 ## Auth
 

@@ -1,5 +1,5 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException, Header
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import PlainTextResponse, JSONResponse
 from markitdown import MarkItDown
 import os
 
@@ -42,3 +42,29 @@ async def convert_file(file: UploadFile = File(...), authorization: str | None =
     raise HTTPException(status_code=500, detail="Conversion returned empty content")
 
   return result.text_content
+
+
+@app.post("/convert-json", response_class=JSONResponse)
+async def convert_file_json(file: UploadFile = File(...), authorization: str | None = Header(None)):
+  require_token(authorization)
+  if not file.filename:
+    raise HTTPException(status_code=400, detail="Missing filename")
+
+  content = await file.read()
+  if not content:
+    raise HTTPException(status_code=400, detail="Empty file")
+
+  try:
+    result = converter.convert_bytes(content, file.filename)
+  except Exception as exc:
+    raise HTTPException(status_code=500, detail=f"Conversion failed: {exc}")
+
+  if not result or not result.text_content:
+    raise HTTPException(status_code=500, detail="Conversion returned empty content")
+
+  return {
+    "markdown": result.text_content,
+    "filename": file.filename,
+    "source_type": result.metadata.get("source_type") if result.metadata else None,
+    "metadata": result.metadata or {},
+  }
