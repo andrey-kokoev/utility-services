@@ -1,0 +1,32 @@
+# MarkItDown Service
+
+FastAPI service that converts uploaded files to Markdown using `markitdown`.
+
+## Endpoints
+
+- `GET /healthz` - health check
+- `POST /convert` - multipart form upload
+
+## Auth
+
+If `SERVICE_TOKEN` is set, requests must include:
+
+```
+Authorization: Bearer <token>
+```
+
+## Run locally
+
+```
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+## Docker
+
+```
+docker build -t markitdown-service .
+docker run -p 8000:8000 -e SERVICE_TOKEN=dev markitdown-service
+```
