@@ -8,6 +8,10 @@ FastAPI service that converts uploaded files to Markdown using `markitdown`.
 - `POST /convert` - multipart form upload (plain text)
 - `POST /convert-json` - multipart form upload (JSON with metadata)
 
+## Client (copyable)
+
+`client/` contains a tiny TypeScript fetch client and types. Copy this folder into any project that needs to call the service.
+
 ## Auth
 
 If `SERVICE_TOKEN` is set, requests must include:
