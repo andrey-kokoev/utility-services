@@ -12,6 +12,13 @@ FastAPI service that converts uploaded files to Markdown using `markitdown`.
 
 `client/` contains a tiny TypeScript fetch client and types. Copy this folder into any project that needs to call the service.
 
+## Publish (client only)
+
+```
+cd services/markitdown-service/client
+npm publish --access public
+```
+
 ## Auth
 
 If `SERVICE_TOKEN` is set, requests must include:
