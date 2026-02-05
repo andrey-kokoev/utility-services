@@ -43,7 +43,8 @@ async def convert_file(file: UploadFile = File(...), authorization: str | None =
   try:
     start = time.time()
     stream = io.BytesIO(content)
-    result = converter.convert_stream(stream, file.filename)
+    stream.name = file.filename
+    result = converter.convert_stream(stream)
     duration_ms = int((time.time() - start) * 1000)
   except Exception as exc:
     print(f"{LOG_PREFIX} convert error filename={file.filename} size={len(content)} error={exc}")
@@ -72,7 +73,8 @@ async def convert_file_json(file: UploadFile = File(...), authorization: str | N
   try:
     start = time.time()
     stream = io.BytesIO(content)
-    result = converter.convert_stream(stream, file.filename)
+    stream.name = file.filename
+    result = converter.convert_stream(stream)
     duration_ms = int((time.time() - start) * 1000)
   except Exception as exc:
     print(f"{LOG_PREFIX} convert-json error filename={file.filename} size={len(content)} error={exc}")
