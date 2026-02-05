@@ -2,10 +2,12 @@ from fastapi import FastAPI, UploadFile, File, HTTPException, Header
 from fastapi.responses import PlainTextResponse, JSONResponse
 import io
 import os
+import time
 from markitdown import MarkItDown
 
 app = FastAPI(title="MarkItDown Service")
 converter = MarkItDown()
+LOG_PREFIX = "[markitdown-service]"
 
 
 def require_token(authorization: str | None) -> None:
@@ -39,14 +41,21 @@ async def convert_file(file: UploadFile = File(...), authorization: str | None =
     raise HTTPException(status_code=400, detail="Empty file")
 
   try:
+    start = time.time()
     stream = io.BytesIO(content)
     result = converter.convert_stream(stream, file.filename)
+    duration_ms = int((time.time() - start) * 1000)
   except Exception as exc:
+    print(f"{LOG_PREFIX} convert error filename={file.filename} size={len(content)} error={exc}")
     raise HTTPException(status_code=500, detail=f"Conversion failed: {exc}")
 
   if not result or not result.text_content:
+    print(f"{LOG_PREFIX} convert empty filename={file.filename} size={len(content)}")
     raise HTTPException(status_code=500, detail="Conversion returned empty content")
 
+  print(
+    f"{LOG_PREFIX} convert ok filename={file.filename} size={len(content)} duration_ms={duration_ms}",
+  )
   return result.text_content
 
 
@@ -61,14 +70,21 @@ async def convert_file_json(file: UploadFile = File(...), authorization: str | N
     raise HTTPException(status_code=400, detail="Empty file")
 
   try:
+    start = time.time()
     stream = io.BytesIO(content)
     result = converter.convert_stream(stream, file.filename)
+    duration_ms = int((time.time() - start) * 1000)
   except Exception as exc:
+    print(f"{LOG_PREFIX} convert-json error filename={file.filename} size={len(content)} error={exc}")
     raise HTTPException(status_code=500, detail=f"Conversion failed: {exc}")
 
   if not result or not result.text_content:
+    print(f"{LOG_PREFIX} convert-json empty filename={file.filename} size={len(content)}")
     raise HTTPException(status_code=500, detail="Conversion returned empty content")
 
+  print(
+    f"{LOG_PREFIX} convert-json ok filename={file.filename} size={len(content)} duration_ms={duration_ms}",
+  )
   return {
     "markdown": result.text_content,
     "filename": file.filename,
