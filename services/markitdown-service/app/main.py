@@ -87,9 +87,10 @@ async def convert_file_json(file: UploadFile = File(...), authorization: str | N
   print(
     f"{LOG_PREFIX} convert-json ok filename={file.filename} size={len(content)} duration_ms={duration_ms}",
   )
+  metadata = getattr(result, "metadata", None)
   return {
     "markdown": result.text_content,
     "filename": file.filename,
-    "source_type": result.metadata.get("source_type") if result.metadata else None,
-    "metadata": result.metadata or {},
+    "source_type": metadata.get("source_type") if metadata else None,
+    "metadata": metadata or {},
   }
