@@ -22,6 +22,10 @@ def require_token(authorization: str | None) -> None:
 def healthz():
   return {"ok": True}
 
+@app.get("/health")
+def health():
+  return {"ok": True}
+
 
 @app.post("/convert", response_class=PlainTextResponse)
 async def convert_file(file: UploadFile = File(...), authorization: str | None = Header(None)):
