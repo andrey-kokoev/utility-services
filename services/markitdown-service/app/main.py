@@ -1,7 +1,8 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException, Header
 from fastapi.responses import PlainTextResponse, JSONResponse
-from markitdown import MarkItDown
+import io
 import os
+from markitdown import MarkItDown
 
 app = FastAPI(title="MarkItDown Service")
 converter = MarkItDown()
@@ -38,7 +39,8 @@ async def convert_file(file: UploadFile = File(...), authorization: str | None =
     raise HTTPException(status_code=400, detail="Empty file")
 
   try:
-    result = converter.convert_bytes(content, file.filename)
+    stream = io.BytesIO(content)
+    result = converter.convert_stream(stream, file.filename)
   except Exception as exc:
     raise HTTPException(status_code=500, detail=f"Conversion failed: {exc}")
 
@@ -59,7 +61,8 @@ async def convert_file_json(file: UploadFile = File(...), authorization: str | N
     raise HTTPException(status_code=400, detail="Empty file")
 
   try:
-    result = converter.convert_bytes(content, file.filename)
+    stream = io.BytesIO(content)
+    result = converter.convert_stream(stream, file.filename)
   except Exception as exc:
     raise HTTPException(status_code=500, detail=f"Conversion failed: {exc}")
 
