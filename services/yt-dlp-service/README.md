@@ -31,7 +31,7 @@ npm publish --access public
 
 ## Auth
 
-If `SERVICE_TOKEN` is set, requests must include:
+If `UNIFIED_SERVICE_TOKEN` is set, requests must include:
 
 ```
 Authorization: Bearer <token>
@@ -50,5 +50,5 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 
 ```
 docker build -t yt-dlp-service .
-docker run -p 8000:8000 -e SERVICE_TOKEN=dev yt-dlp-service
+docker run -p 8000:8000 -e UNIFIED_SERVICE_TOKEN=dev yt-dlp-service
 ```

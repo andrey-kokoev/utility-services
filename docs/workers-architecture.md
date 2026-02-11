@@ -23,7 +23,7 @@
 - Invariant: Trusted ingress on internal worker routes.
   - Enforced by: optional bearer gate (`GATEWAY_BEARER_TOKEN`) in `cloudflare/gateway-worker/src/lib/auth.ts`.
 - Invariant: Callback authenticity + anti-replay.
-  - Enforced by: HMAC + timestamp + nonce verification in `cloudflare/callback-worker/src/lib/verify-signature.ts` and nonce cache in `CALLBACK_REPLAY_KV`. Unsigned callbacks are rejected by default unless `ALLOW_UNSIGNED_CALLBACKS=true`.
+  - Enforced by: HMAC + timestamp + nonce verification in `cloudflare/callback-worker/src/lib/verify-signature.ts` (keyed by `UNIFIED_SERVICE_TOKEN`) and nonce cache in `CALLBACK_REPLAY_KV`. Unsigned callbacks are rejected by default unless `ALLOW_UNSIGNED_CALLBACKS=true`.
 - Invariant: Callback state monotonicity by attempt.
   - Enforced by: `transitionJobState` and `applyCallbackState` in `cloudflare/callback-worker/src/lib/app-state.ts` (`applied|duplicate|stale` outcomes).
 - Invariant: Callback side effects are delivered at most once per `job_id+attempt`.

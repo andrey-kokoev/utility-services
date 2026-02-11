@@ -30,7 +30,7 @@ async function sign(secret: string, payload: string): Promise<string> {
 test("verifySignedCallback accepts valid signature and rejects replay", async () => {
   const replayKv = new MemoryKV() as unknown as KVNamespace
   const env = {
-    CALLBACK_SIGNING_SECRET: "test-secret",
+    UNIFIED_SERVICE_TOKEN: "test-secret",
     CALLBACK_REPLAY_KV: replayKv,
     CALLBACK_STATE_KV: replayKv,
     CALLBACK_MAX_SKEW_MS: "300000",
@@ -39,7 +39,7 @@ test("verifySignedCallback accepts valid signature and rejects replay", async ()
   const rawBody = JSON.stringify({ job_id: "j1", attempt: 1, status: "succeeded" })
   const ts = String(Date.now())
   const nonce = "nonce-1"
-  const signature = await sign(env.CALLBACK_SIGNING_SECRET, `${ts}.${nonce}.${rawBody}`)
+  const signature = await sign(env.UNIFIED_SERVICE_TOKEN, `${ts}.${nonce}.${rawBody}`)
 
   const first = await verifySignedCallback(env, rawBody, signature, ts, nonce)
   assert.deepEqual(first, { ok: true })
@@ -54,7 +54,7 @@ test("verifySignedCallback accepts valid signature and rejects replay", async ()
 test("verifySignedCallback rejects invalid timestamp or signature", async () => {
   const replayKv = new MemoryKV() as unknown as KVNamespace
   const env = {
-    CALLBACK_SIGNING_SECRET: "test-secret",
+    UNIFIED_SERVICE_TOKEN: "test-secret",
     CALLBACK_REPLAY_KV: replayKv,
     CALLBACK_STATE_KV: replayKv,
     CALLBACK_MAX_SKEW_MS: "1",
@@ -63,7 +63,7 @@ test("verifySignedCallback rejects invalid timestamp or signature", async () => 
   const rawBody = JSON.stringify({ job_id: "j1", attempt: 1, status: "succeeded" })
   const ts = String(Date.now() - 10)
   const nonce = "nonce-2"
-  const signature = await sign(env.CALLBACK_SIGNING_SECRET, `${ts}.${nonce}.${rawBody}`)
+  const signature = await sign(env.UNIFIED_SERVICE_TOKEN, `${ts}.${nonce}.${rawBody}`)
 
   const stale = await verifySignedCallback(env, rawBody, signature, ts, nonce)
   assert.equal(stale.ok, false)

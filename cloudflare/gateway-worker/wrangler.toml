@@ -5,17 +5,16 @@ compatibility_date = "2025-01-01"
 [[d1_databases]]
 binding = "JOBS_DB"
 database_name = "utility-services-jobs"
-database_id = "REPLACE_WITH_DB_ID"
+database_id = "9b23bf37-dd6a-4df9-a187-19ec932ef51e"
 
 [[queues.producers]]
 binding = "JOBS_QUEUE"
 queue = "utility-services-jobs"
 
 [vars]
-MARKITDOWN_BASE_URL = "https://markitdown.example.com"
-YTDLP_BASE_URL = "https://yt-dlp.example.com"
+MARKITDOWN_BASE_URL = "https://markitdown-service.sonar.cloud"
+YTDLP_BASE_URL = "https://yt-dlp-service.sonar.cloud"
 
 # Configure with wrangler secret put
-# MARKITDOWN_SERVICE_TOKEN
-# YTDLP_SERVICE_TOKEN
+# UNIFIED_SERVICE_TOKEN
 # GATEWAY_BEARER_TOKEN

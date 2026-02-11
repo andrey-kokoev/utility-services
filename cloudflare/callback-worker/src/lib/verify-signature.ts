@@ -9,11 +9,11 @@ export async function verifySignedCallback(
   nonce: string | null,
 ): Promise<{ ok: true } | { ok: false; reason: string }> {
   const allowUnsigned = (env.ALLOW_UNSIGNED_CALLBACKS ?? "false").toLowerCase() === "true"
-  if (!env.CALLBACK_SIGNING_SECRET) {
+  if (!env.UNIFIED_SERVICE_TOKEN) {
     if (allowUnsigned) {
       return { ok: true }
     }
-    return { ok: false, reason: "Callback signing is required but CALLBACK_SIGNING_SECRET is unset" }
+    return { ok: false, reason: "Callback signing is required but UNIFIED_SERVICE_TOKEN is unset" }
   }
 
   if (!signature || !timestamp || !nonce) {
@@ -31,7 +31,7 @@ export async function verifySignedCallback(
   }
 
   const signingInput = `${timestamp}.${nonce}.${rawBody}`
-  const expected = await signHmacSha256Hex(env.CALLBACK_SIGNING_SECRET, signingInput)
+  const expected = await signHmacSha256Hex(env.UNIFIED_SERVICE_TOKEN, signingInput)
   if (!constantTimeEqual(expected, signature)) {
     return { ok: false, reason: "Invalid signature" }
   }

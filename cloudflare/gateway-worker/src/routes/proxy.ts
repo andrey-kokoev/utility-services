@@ -3,7 +3,7 @@ import type { Env } from "../env"
 export async function proxyToService(request: Request, env: Env, service: "markitdown" | "ytdlp"): Promise<Response> {
   const isMarkitdown = service === "markitdown"
   const base = isMarkitdown ? env.MARKITDOWN_BASE_URL : env.YTDLP_BASE_URL
-  const token = isMarkitdown ? env.MARKITDOWN_SERVICE_TOKEN : env.YTDLP_SERVICE_TOKEN
+  const token = env.UNIFIED_SERVICE_TOKEN
   const path = isMarkitdown ? "/convert-json" : "/extract-json"
 
   const url = `${base.replace(/\/$/, "")}${path}`

@@ -28,7 +28,7 @@ class ExtractError(BaseModel):
 
 
 def require_token(authorization: str | None) -> None:
-  token = os.getenv("SERVICE_TOKEN")
+  token = os.getenv("UNIFIED_SERVICE_TOKEN")
   if not token:
     return
   if not authorization:

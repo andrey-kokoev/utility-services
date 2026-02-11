@@ -10,7 +10,7 @@ Small, single-purpose services that complement Cloudflare Workers.
 ## Conventions
 
 - Each service is deployable independently.
-- `SERVICE_TOKEN` (optional) protects endpoints via `Authorization: Bearer <token>`.
+- `UNIFIED_SERVICE_TOKEN` (optional) protects endpoints via `Authorization: Bearer <token>`.
 - Health endpoint: `/healthz`.
 
 ## Interaction Architecture
@@ -30,7 +30,7 @@ sequenceDiagram
 
   Note over A,G: Synchronous path (fast operations)
   A->>G: Service Binding request
-  G->>U: fetch + Authorization: Bearer SERVICE_TOKEN
+  G->>U: fetch + Authorization: Bearer UNIFIED_SERVICE_TOKEN
   U-->>G: response
   G-->>A: response
 
@@ -58,3 +58,8 @@ sequenceDiagram
 - `cloudflare/shared-contracts` - shared request/job TypeScript contracts
 - `migrations/d1/0001_jobs.sql` - initial D1 schema for job persistence
 - `docs/workers-architecture.md` - invariant matrix and hardening checklist
+
+## Railway Config
+
+- `services/markitdown-service/railway.toml` - Railway build/deploy defaults for `markitdown-service`
+- `services/yt-dlp-service/railway.toml` - Railway build/deploy defaults for `yt-dlp-service`

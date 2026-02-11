@@ -4,11 +4,11 @@ compatibility_date = "2025-01-01"
 
 [[kv_namespaces]]
 binding = "CALLBACK_REPLAY_KV"
-id = "REPLACE_WITH_REPLAY_KV_ID"
+id = "346d9cfca6ef4845964547ddc7ae3fbc"
 
 [[kv_namespaces]]
 binding = "CALLBACK_STATE_KV"
-id = "REPLACE_WITH_STATE_KV_ID"
+id = "5bf9068936b54538af8bfc27ad2f9bcf"
 
 [vars]
 CALLBACK_MAX_SKEW_MS = "300000"
@@ -18,5 +18,5 @@ ALLOW_UNSIGNED_CALLBACKS = "false"
 # STATE_SINK_URL = "https://app.example.com/internal/callback-state"
 
 # Configure with wrangler secret put
-# CALLBACK_SIGNING_SECRET
+# UNIFIED_SERVICE_TOKEN
 # STATE_SINK_TOKEN

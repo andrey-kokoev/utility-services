@@ -78,7 +78,7 @@ async function callBackend(env: Env, type: JobType, payload: unknown): Promise<u
     const response = await fetchWithTimeout(`${env.MARKITDOWN_BASE_URL.replace(/\/$/, "")}/convert-json`, {
       method: "POST",
       headers: {
-        ...(env.MARKITDOWN_SERVICE_TOKEN ? { authorization: `Bearer ${env.MARKITDOWN_SERVICE_TOKEN}` } : {}),
+        ...(env.UNIFIED_SERVICE_TOKEN ? { authorization: `Bearer ${env.UNIFIED_SERVICE_TOKEN}` } : {}),
       },
       body: form,
     }, timeoutMs)
@@ -98,7 +98,7 @@ async function callBackend(env: Env, type: JobType, payload: unknown): Promise<u
     method: "POST",
     headers: {
       "content-type": "application/json",
-      ...(env.YTDLP_SERVICE_TOKEN ? { authorization: `Bearer ${env.YTDLP_SERVICE_TOKEN}` } : {}),
+      ...(env.UNIFIED_SERVICE_TOKEN ? { authorization: `Bearer ${env.UNIFIED_SERVICE_TOKEN}` } : {}),
     },
     body: JSON.stringify(ytdlpPayload),
   }, timeoutMs)

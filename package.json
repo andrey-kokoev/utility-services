@@ -8,6 +8,7 @@
     "publish:yt-dlp-client": "cd services/yt-dlp-service/client && npm publish --access public",
     "typecheck:workers": "cd cloudflare/gateway-worker && npm run typecheck && cd ../consumer-worker && npm run typecheck && cd ../callback-worker && npm run typecheck && cd ../shared-contracts && npm run typecheck",
     "test:contracts": "cd cloudflare/shared-contracts && npm test",
-    "test:workers": "cd cloudflare/consumer-worker && npm test && cd ../callback-worker && npm test"
+    "test:workers": "cd cloudflare/consumer-worker && npm test && cd ../callback-worker && npm test",
+    "deploy:workers": "for d in cloudflare/gateway-worker cloudflare/consumer-worker cloudflare/callback-worker; do (cd \"$d\" && npx wrangler deploy); done"
   }
 }

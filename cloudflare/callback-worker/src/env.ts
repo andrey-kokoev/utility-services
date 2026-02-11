@@ -1,5 +1,5 @@
 export type Env = {
-  CALLBACK_SIGNING_SECRET?: string
+  UNIFIED_SERVICE_TOKEN?: string
   ALLOW_UNSIGNED_CALLBACKS?: string
   CALLBACK_REPLAY_KV: KVNamespace
   CALLBACK_STATE_KV: KVNamespace
