@@ -1,0 +1,21 @@
+name = "utility-services-gateway"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "JOBS_DB"
+database_name = "utility-services-jobs"
+database_id = "REPLACE_WITH_DB_ID"
+
+[[queues.producers]]
+binding = "JOBS_QUEUE"
+queue = "utility-services-jobs"
+
+[vars]
+MARKITDOWN_BASE_URL = "https://markitdown.example.com"
+YTDLP_BASE_URL = "https://yt-dlp.example.com"
+
+# Configure with wrangler secret put
+# MARKITDOWN_SERVICE_TOKEN
+# YTDLP_SERVICE_TOKEN
+# GATEWAY_BEARER_TOKEN
