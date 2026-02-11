@@ -1,0 +1,8 @@
+.history
+__pycache__
+*.pyc
+
+node_modules
+dist
+*.log
+.env
