@@ -1,0 +1,22 @@
+name = "utility-services-callback"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "CALLBACK_REPLAY_KV"
+id = "REPLACE_WITH_REPLAY_KV_ID"
+
+[[kv_namespaces]]
+binding = "CALLBACK_STATE_KV"
+id = "REPLACE_WITH_STATE_KV_ID"
+
+[vars]
+CALLBACK_MAX_SKEW_MS = "300000"
+STATE_SINK_TIMEOUT_MS = "10000"
+ALLOW_UNSIGNED_CALLBACKS = "false"
+# Optional external app state sink callback URL
+# STATE_SINK_URL = "https://app.example.com/internal/callback-state"
+
+# Configure with wrangler secret put
+# CALLBACK_SIGNING_SECRET
+# STATE_SINK_TOKEN

@@ -1,0 +1,10 @@
+export type Env = {
+  CALLBACK_SIGNING_SECRET?: string
+  ALLOW_UNSIGNED_CALLBACKS?: string
+  CALLBACK_REPLAY_KV: KVNamespace
+  CALLBACK_STATE_KV: KVNamespace
+  CALLBACK_MAX_SKEW_MS?: string
+  STATE_SINK_URL?: string
+  STATE_SINK_TOKEN?: string
+  STATE_SINK_TIMEOUT_MS?: string
+}
